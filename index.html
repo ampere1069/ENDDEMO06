@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>感謝聆聽 | Thank You - V62</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+TC:wght@800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #000;
+      --white: #fff;
+      --soft: #e6e6e6;
+      --blue: #568cff;
+      --font-cjk: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-display: "Space Grotesk", "Arial Black", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    body {
+      min-height: 100dvh;
+      color: var(--white);
+      font-family: var(--font-cjk);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    #halo,
+    .plume,
+    .veil,
+    .grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #halo {
+      z-index: 0;
+      display: block;
+      background: #000;
+    }
+
+    .plume {
+      z-index: 1;
+      opacity: 0.72;
+      background: radial-gradient(60% 50% at 72% 22%, rgb(120 170 255 / 0.18), rgb(40 80 180 / 0.05) 40%, transparent 70%);
+    }
+
+    .veil {
+      z-index: 2;
+      background:
+        linear-gradient(90deg, #000 0%, rgb(0 0 0 / 0.9) 30%, transparent 60%),
+        radial-gradient(circle at 72% 50%, transparent 0 20%, rgb(0 0 0 / 0.12) 44%, rgb(0 0 0 / 0.72) 100%),
+        linear-gradient(180deg, rgb(0 0 0 / 0.5), transparent 25% 72%, rgb(0 0 0 / 0.74));
+    }
+
+    .grain {
+      z-index: 3;
+      opacity: 0.07;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 210 210' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.72'/%3E%3C/svg%3E");
+    }
+
+    main {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      align-content: center;
+      width: 100%;
+      min-height: 100dvh;
+      padding: clamp(28px, 6.25vw, 120px);
+    }
+
+    .copy {
+      width: min(69vw, 980px);
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(4.25rem, 10.9vw, 11.8rem);
+      font-weight: 900;
+      line-height: 0.86;
+      letter-spacing: -0.086em;
+      text-wrap: balance;
+      text-shadow:
+        0 0 48px rgb(86 140 255 / 0.16),
+        0 5px 42px rgb(0 0 0 / 0.86);
+    }
+
+    .line {
+      display: block;
+      overflow: hidden;
+      padding: 0.08em 0.1em 0.14em 0;
+      white-space: nowrap;
+      -webkit-mask-image: linear-gradient(to right, #000 8%, #000 76%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 8%, #000 76%, transparent 100%);
+    }
+
+    .glyph {
+      display: inline-block;
+      transform-origin: 50% 70%;
+      will-change: transform, opacity, filter;
+    }
+
+    .english {
+      position: relative;
+      display: inline-flex;
+      gap: 0.3em;
+      align-items: center;
+      margin: clamp(22px, 3vw, 44px) 0 0;
+      padding-left: clamp(66px, 7vw, 120px);
+      color: rgb(230 230 230 / 0.72);
+      font-family: var(--font-display);
+      font-size: clamp(0.78rem, 1.24vw, 1.3rem);
+      line-height: 1;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .english::before {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: clamp(42px, 5vw, 80px);
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, var(--blue), #d7e7ff);
+      transform: scaleX(var(--line-scale, 0));
+      transform-origin: left;
+    }
+
+    .word {
+      display: inline-flex;
+      gap: 0.04em;
+    }
+
+    .letter {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+
+    .is-preload .glyph,
+    .is-preload .letter {
+      visibility: hidden;
+    }
+
+    @keyframes fallback-copy {
+      0%,
+      7%,
+      100% {
+        opacity: 0;
+        transform: translate3d(0, 64px, 0) scale(1.05);
+        filter: blur(18px);
+      }
+      25%,
+      76% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0);
+      }
+      91% {
+        opacity: 0;
+        transform: translate3d(0, -22px, 0) scale(0.98);
+        filter: blur(10px);
+      }
+    }
+
+    .fallback-loop .glyph,
+    .fallback-loop .letter {
+      animation: fallback-copy 7.4s cubic-bezier(0.16, 1, 0.3, 1) infinite both;
+    }
+
+    .fallback-loop .glyph:nth-child(2) { animation-delay: 0.055s; }
+    .fallback-loop .glyph:nth-child(3) { animation-delay: 0.11s; }
+    .fallback-loop .glyph:nth-child(4) { animation-delay: 0.165s; }
+    .fallback-loop .letter { animation-delay: 0.34s; }
+
+    @media (max-width: 720px) {
+      main {
+        align-content: end;
+        padding: 24px 20px max(62px, 9vh);
+      }
+
+      .copy {
+        width: 100%;
+      }
+
+      h1 {
+        font-size: clamp(3.5rem, 20vw, 5.9rem);
+        line-height: 0.94;
+        letter-spacing: -0.07em;
+      }
+
+      .line {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .english {
+        margin-top: 20px;
+        padding-left: 50px;
+        font-size: clamp(0.66rem, 3vw, 0.86rem);
+        letter-spacing: 0.2em;
+      }
+
+      .english::before {
+        width: 34px;
+      }
+
+      .plume {
+        background: radial-gradient(80% 44% at 50% 18%, rgb(120 170 255 / 0.2), rgb(40 80 180 / 0.05) 46%, transparent 76%);
+      }
+
+      .veil {
+        background:
+          linear-gradient(180deg, transparent 0 30%, rgb(0 0 0 / 0.18) 54%, rgb(0 0 0 / 0.95) 100%),
+          radial-gradient(circle at 50% 25%, transparent 0 20%, rgb(0 0 0 / 0.18) 48%, rgb(0 0 0 / 0.72) 100%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glyph,
+      .letter {
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        animation: none !important;
+      }
+
+      .english::before {
+        transform: scaleX(1);
+      }
+    }
+  </style>
+</head>
+<body class="is-preload">
+  <canvas id="halo" aria-hidden="true"></canvas>
+  <div class="plume" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main>
+    <div class="copy">
+      <h1 aria-label="感謝聆聽">
+        <span class="line" aria-hidden="true">
+          <span class="glyph">感</span><span class="glyph">謝</span><span class="glyph">聆</span><span class="glyph">聽</span>
+        </span>
+      </h1>
+      <p class="english" aria-label="Thank You" lang="en">
+        <span class="word" aria-hidden="true">
+          <span class="letter">T</span><span class="letter">h</span><span class="letter">a</span><span class="letter">n</span><span class="letter">k</span>
+        </span>
+        <span class="word" aria-hidden="true">
+          <span class="letter">Y</span><span class="letter">o</span><span class="letter">u</span>
+        </span>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const canvas = document.querySelector("#halo");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const gl = canvas.getContext("webgl", {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        powerPreference: "high-performance"
+      });
+
+      let frameId = 0;
+      let program = null;
+      let count = 0;
+      let positionBuffer = null;
+      let scaleBuffer = null;
+      let seedBuffer = null;
+      let timeLocation = null;
+      let progressLocation = null;
+      let resolutionLocation = null;
+      let pointSizeLocation = null;
+      let pointerLocation = null;
+      let revealed = false;
+      const sceneState = { progress: 0 };
+      const pointer = { x: 0, y: 0 };
+      const target = { x: 0, y: 0 };
+
+      const vertexSource = `
+        precision highp float;
+        attribute vec3 position;
+        attribute float aScale;
+        attribute float aSeed;
+        uniform float uTime;
+        uniform float uProgress;
+        uniform vec2 uResolution;
+        uniform float uPointSize;
+        uniform vec2 uPointer;
+        varying float vIntensity;
+        varying vec3 vColor;
+
+        float hash31(vec3 p) {
+          p = fract(p * 0.1031);
+          p += dot(p, p.yzx + 33.33);
+          return fract((p.x + p.y) * p.z);
+        }
+
+        float noise3(vec3 p) {
+          vec3 i = floor(p);
+          vec3 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(mix(hash31(i + vec3(0,0,0)), hash31(i + vec3(1,0,0)), f.x),
+                mix(hash31(i + vec3(0,1,0)), hash31(i + vec3(1,1,0)), f.x), f.y),
+            mix(mix(hash31(i + vec3(0,0,1)), hash31(i + vec3(1,0,1)), f.x),
+                mix(hash31(i + vec3(0,1,1)), hash31(i + vec3(1,1,1)), f.x), f.y),
+            f.z
+          ) * 2.0 - 1.0;
+        }
+
+        void main() {
+          vec3 pos = position;
+          float stagger = aSeed * 0.45;
+          float lp = clamp((uProgress - stagger) / 0.55, 0.0, 1.0);
+          float entrance = 1.0 - pow(1.0 - lp, 4.0);
+
+          pos.xy *= mix(2.4, 1.0, entrance);
+          pos.z += (1.0 - entrance) * 3.4;
+
+          float swirl = (1.0 - entrance) * 4.5;
+          float scs = cos(swirl);
+          float ssn = sin(swirl);
+          pos.xy = mat2(scs, -ssn, ssn, scs) * pos.xy;
+
+          float ang = uTime * 0.05;
+          float cs = cos(ang);
+          float sn = sin(ang);
+          pos.xy = mat2(cs, -sn, sn, cs) * pos.xy;
+
+          float t = uTime * 0.18;
+          vec3 inputPos = pos * 1.2 + aSeed * 10.0;
+          vec3 turb = vec3(
+            noise3(inputPos + vec3(t, 0.0, 0.0)),
+            noise3(inputPos + vec3(0.0, t, 5.0)),
+            noise3(inputPos + vec3(0.0, 0.0, t + 9.0))
+          );
+          pos += turb * 0.22 * mix(3.0, 1.0, entrance);
+          pos *= 1.0 + 0.015 * sin(uTime * 0.6 + aSeed * 6.28318);
+
+          float px = uPointer.x;
+          float py = uPointer.y;
+          float cy = cos(px);
+          float sy = sin(px);
+          pos.xz = mat2(cy, sy, -sy, cy) * pos.xz;
+          float cx = cos(py);
+          float sx = sin(py);
+          pos.yz = mat2(cx, -sx, sx, cx) * pos.yz;
+
+          float mobile = step(uResolution.x, 720.0);
+          pos.x += mix(0.72, 0.0, mobile);
+          pos.y += mix(0.0, 0.68, mobile);
+
+          float cameraZ = 4.2;
+          float viewZ = pos.z - cameraZ;
+          float aspect = uResolution.x / max(uResolution.y, 1.0);
+          float f = 2.41421356;
+          gl_Position = vec4((pos.x * f / aspect) / -viewZ, (pos.y * f) / -viewZ, 0.0, 1.0);
+
+          float vertical = clamp(pos.y * 0.5 + 0.5, 0.0, 1.0);
+          float topGlow = smoothstep(0.55, 1.0, vertical);
+          vec3 deepBlue = vec3(0.05, 0.18, 0.55);
+          vec3 midBlue = vec3(0.20, 0.45, 0.95);
+          vec3 hotWhite = vec3(0.80, 0.92, 1.00);
+          vec3 col = mix(deepBlue, midBlue, smoothstep(0.0, 0.7, vertical));
+          col = mix(col, hotWhite, topGlow * 0.9);
+          float spark = 0.55 + 0.55 * noise3(pos * 4.0 + aSeed * 3.0);
+          vIntensity = (0.38 + 0.62 * vertical) * spark * entrance;
+          vColor = col;
+          gl_PointSize = min(28.0, uPointSize * aScale * (1.0 / max(0.45, -viewZ)));
+        }
+      `;
+
+      const fragmentSource = `
+        precision highp float;
+        varying float vIntensity;
+        varying vec3 vColor;
+        void main() {
+          vec2 uv = gl_PointCoord - 0.5;
+          float d = length(uv);
+          float alpha = smoothstep(0.5, 0.0, d);
+          alpha *= alpha;
+          float core = smoothstep(0.18, 0.0, d) * 0.6;
+          vec3 color = vColor * (vIntensity + core);
+          gl_FragColor = vec4(color, (alpha + core) * vIntensity);
+        }
+      `;
+
+      function compile(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          throw new Error(gl.getShaderInfoLog(shader) || "Shader compilation failed");
+        }
+        return shader;
+      }
+
+      function gaussian() {
+        let u = 0;
+        let v = 0;
+        while (u === 0) u = Math.random();
+        while (v === 0) v = Math.random();
+        return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+      }
+
+      function buildGeometry() {
+        count = window.innerWidth < 768 ? 70000 : 160000;
+        const positions = new Float32Array(count * 3);
+        const scales = new Float32Array(count);
+        const seeds = new Float32Array(count);
+        const innerR = 0.95;
+        const bandWidth = 0.9;
+
+        for (let i = 0; i < count; i += 1) {
+          const theta = Math.random() * Math.PI * 2;
+          const radius = innerR + Math.abs(gaussian()) * bandWidth * 0.55 + Math.random() * 0.15;
+          positions[i * 3] = Math.cos(theta) * radius;
+          positions[i * 3 + 1] = Math.sin(theta) * radius;
+          positions[i * 3 + 2] = gaussian() * 0.18;
+          scales[i] = 0.5 + Math.random() * 1.6;
+          seeds[i] = Math.random();
+        }
+
+        positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+
+        scaleBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, scaleBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, scales, gl.STATIC_DRAW);
+
+        seedBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, seedBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
+      }
+
+      function bindAttribute(name, buffer, size) {
+        const location = gl.getAttribLocation(program, name);
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.enableVertexAttribArray(location);
+        gl.vertexAttribPointer(location, size, gl.FLOAT, false, 0, 0);
+      }
+
+      function setupWebGL() {
+        if (!gl) return false;
+        try {
+          const vertexShader = compile(gl.VERTEX_SHADER, vertexSource);
+          const fragmentShader = compile(gl.FRAGMENT_SHADER, fragmentSource);
+          program = gl.createProgram();
+          gl.attachShader(program, vertexShader);
+          gl.attachShader(program, fragmentShader);
+          gl.linkProgram(program);
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            throw new Error(gl.getProgramInfoLog(program) || "Shader linking failed");
+          }
+
+          gl.useProgram(program);
+          buildGeometry();
+          bindAttribute("position", positionBuffer, 3);
+          bindAttribute("aScale", scaleBuffer, 1);
+          bindAttribute("aSeed", seedBuffer, 1);
+
+          timeLocation = gl.getUniformLocation(program, "uTime");
+          progressLocation = gl.getUniformLocation(program, "uProgress");
+          resolutionLocation = gl.getUniformLocation(program, "uResolution");
+          pointSizeLocation = gl.getUniformLocation(program, "uPointSize");
+          pointerLocation = gl.getUniformLocation(program, "uPointer");
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+          return true;
+        } catch (error) {
+          console.warn("WebGL fallback active:", error);
+          return false;
+        }
+      }
+
+      function resize() {
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+        const width = Math.max(1, Math.round(window.innerWidth * pixelRatio));
+        const height = Math.max(1, Math.round(window.innerHeight * pixelRatio));
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+        }
+        if (gl) gl.viewport(0, 0, width, height);
+      }
+
+      function render(milliseconds = 0) {
+        if (!gl || !program) return;
+        resize();
+        pointer.x += (target.x - pointer.x) * 0.04;
+        pointer.y += (target.y - pointer.y) * 0.04;
+        gl.clearColor(0, 0, 0, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.useProgram(program);
+        gl.uniform1f(timeLocation, reduceMotion.matches ? 4.0 : milliseconds * 0.001);
+        gl.uniform1f(progressLocation, reduceMotion.matches ? 1.0 : sceneState.progress);
+        gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+        gl.uniform1f(pointSizeLocation, 14.0 * Math.min(window.devicePixelRatio || 1, 2));
+        gl.uniform2f(pointerLocation, pointer.x, pointer.y);
+        gl.drawArrays(gl.POINTS, 0, count);
+        if (!reduceMotion.matches) frameId = requestAnimationFrame(render);
+      }
+
+      function restartHalo() {
+        cancelAnimationFrame(frameId);
+        render(performance.now());
+      }
+
+      function updatePointer(event) {
+        if (!window.matchMedia("(pointer: fine)").matches) return;
+        target.x = (event.clientX / window.innerWidth - 0.5) * 0.3;
+        target.y = (event.clientY / window.innerHeight - 0.5) * 0.3;
+      }
+
+      function reveal() {
+        if (revealed) return;
+        revealed = true;
+        document.body.classList.remove("is-preload");
+
+        if (reduceMotion.matches) {
+          sceneState.progress = 1;
+          return;
+        }
+        if (!window.gsap) {
+          sceneState.progress = 1;
+          document.body.classList.add("fallback-loop");
+          return;
+        }
+
+        window.__endingLoopCount = 0;
+        const timeline = gsap.timeline({
+          repeat: -1,
+          repeatDelay: 0.2,
+          defaults: { ease: "expo.out" },
+          onRepeat: () => {
+            window.__endingLoopCount += 1;
+          }
+        });
+        window.__endingTimeline = timeline;
+
+        timeline
+          .addLabel("intro", 0)
+          .fromTo(sceneState, {
+            progress: 0
+          }, {
+            progress: 1,
+            duration: 3.2,
+            ease: "power4.out"
+          }, "intro")
+          .fromTo(".plume", {
+            opacity: 0.15,
+            scale: 1.12
+          }, {
+            opacity: 0.72,
+            scale: 1,
+            duration: 1.8,
+            ease: "power3.out"
+          }, "intro+=0.25")
+          .fromTo(".glyph", {
+            autoAlpha: 0,
+            yPercent: 92,
+            z: 190,
+            scale: 1.14,
+            rotationX: -38,
+            filter: "blur(24px)"
+          }, {
+            autoAlpha: 1,
+            yPercent: 0,
+            z: 0,
+            scale: 1,
+            rotationX: 0,
+            filter: "blur(0px)",
+            duration: 1.18,
+            stagger: 0.045
+          }, "intro+=0.62")
+          .to(".english", {
+            "--line-scale": 1,
+            duration: 0.8,
+            ease: "power3.inOut"
+          }, "intro+=1.05")
+          .fromTo(".letter", {
+            autoAlpha: 0,
+            y: 14,
+            filter: "blur(7px)"
+          }, {
+            autoAlpha: 1,
+            y: 0,
+            filter: "blur(0px)",
+            duration: 0.66,
+            stagger: 0.038
+          }, "intro+=1.06")
+          .to({}, { duration: 3.0 })
+          .addLabel("outro")
+          .to(".letter", {
+            autoAlpha: 0,
+            y: -9,
+            filter: "blur(6px)",
+            duration: 0.38,
+            stagger: 0.022,
+            ease: "power2.in"
+          }, "outro")
+          .to(".english", {
+            "--line-scale": 0,
+            duration: 0.44,
+            ease: "power2.inOut"
+          }, "outro")
+          .to(".glyph", {
+            autoAlpha: 0,
+            yPercent: -22,
+            scale: 0.98,
+            filter: "blur(12px)",
+            duration: 0.56,
+            stagger: 0.03,
+            ease: "power2.in"
+          }, "outro+=0.06")
+          .to(".plume", {
+            opacity: 0.15,
+            scale: 1.08,
+            duration: 0.7,
+            ease: "power2.inOut"
+          }, "outro")
+          .to(sceneState, {
+            progress: 0,
+            duration: 0.7,
+            ease: "power2.inOut"
+          }, "outro");
+      }
+
+      const webglReady = setupWebGL();
+      if (webglReady) {
+        resize();
+        restartHalo();
+      }
+
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("pointermove", updatePointer, { passive: true });
+      reduceMotion.addEventListener("change", restartHalo);
+
+      if (document.readyState === "complete") {
+        reveal();
+      } else {
+        window.addEventListener("load", reveal, { once: true });
+        setTimeout(reveal, 1800);
+      }
+    })();
+  </script>
+</body>
+</html>
